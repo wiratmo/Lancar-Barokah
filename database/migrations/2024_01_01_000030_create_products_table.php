@@ -16,17 +16,14 @@ return new class extends Migration
             $table->foreignId('category_id')->constrained('categories')->restrictOnDelete();
             $table->foreignId('unit_id')->nullable()->constrained('units')->nullOnDelete();
             $table->string('kode_produk')->unique();
-            $table->string('nama_produk');
+            $table->string('nama_produk')->index();
             $table->string('satuan')->default('pcs');
             $table->decimal('harga_default', 15, 2)->default(0);
             $table->text('deskripsi')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index('nama_produk');
-            $table->index('category_id');
-            $table->index('is_active');
         });
     }
 

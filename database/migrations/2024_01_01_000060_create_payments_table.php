@@ -16,15 +16,13 @@ return new class extends Migration
             $table->foreignId('transaction_id')->constrained()->restrictOnDelete();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->foreignId('payment_method_id')->nullable()->constrained('payment_methods')->nullOnDelete();
-            $table->date('tanggal_bayar');
+            $table->date('tanggal_bayar')->index();
             $table->enum('jenis_bayar', ['dp', 'cicilan', 'pelunasan']);
             $table->enum('metode_bayar', ['cash', 'transfer', 'qris']);
             $table->decimal('jumlah_bayar', 15, 2);
             $table->text('keterangan')->nullable();
             $table->timestamps();
 
-            $table->index('tanggal_bayar');
-            $table->index('payment_method_id');
         });
     }
 

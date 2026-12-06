@@ -14,14 +14,13 @@ return new class extends Migration
         Schema::create('units', function (Blueprint $table) {
             $table->id();
             $table->string('kode_satuan')->unique();
-            $table->string('nama_satuan');
+            $table->string('nama_satuan')->index();
             $table->text('keterangan')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index('nama_satuan');
-            $table->index('is_active');
+            
         });
     }
 

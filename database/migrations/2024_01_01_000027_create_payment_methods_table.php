@@ -14,18 +14,15 @@ return new class extends Migration
         Schema::create('payment_methods', function (Blueprint $table) {
             $table->id();
             $table->string('kode_metode')->unique();
-            $table->string('nama_metode');
-            $table->enum('tipe', ['transfer', 'qris', 'cash'])->default('transfer');
+            $table->string('nama_metode')->index();
+            $table->enum('tipe', ['transfer', 'qris', 'cash'])->default('transfer')->index();
             $table->string('nomor_rekening')->nullable();
             $table->string('atas_nama')->nullable();
             $table->text('keterangan')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
             $table->softDeletes();
 
-            $table->index('nama_metode');
-            $table->index('tipe');
-            $table->index('is_active');
         });
     }
 

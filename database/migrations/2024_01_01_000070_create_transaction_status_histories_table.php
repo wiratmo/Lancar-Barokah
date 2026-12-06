@@ -16,11 +16,10 @@ return new class extends Migration
             $table->foreignId('transaction_id')->constrained()->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->restrictOnDelete();
             $table->string('status');
-            $table->dateTime('waktu');
+            $table->dateTime('waktu')->index();
             $table->text('catatan')->nullable();
             $table->timestamps();
 
-            $table->index(['transaction_id', 'waktu']);
         });
     }
 

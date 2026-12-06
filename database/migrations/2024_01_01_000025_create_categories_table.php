@@ -14,16 +14,12 @@ return new class extends Migration
         Schema::create('categories', function (Blueprint $table) {
             $table->id();
             $table->string('kode_kategori')->unique();
-            $table->string('nama_kategori');
-            $table->enum('tipe', ['produk', 'jasa', 'bahan'])->default('produk');
+            $table->string('nama_kategori')->index();
+            $table->enum('tipe', ['produk', 'jasa', 'bahan'])->default('produk')->index();
             $table->text('deskripsi')->nullable();
-            $table->boolean('is_active')->default(true);
+            $table->boolean('is_active')->default(true)->index();
             $table->timestamps();
             $table->softDeletes();
-
-            $table->index('nama_kategori');
-            $table->index('tipe');
-            $table->index('is_active');
         });
     }
 
