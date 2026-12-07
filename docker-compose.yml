@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: pkwu_26_ilham_bmt_presensi
+    container_name: pkwu_26_wisnu_lancarbarokah
     restart: unless-stopped
     ports:
       - "${APP_PORT:-8000}:80"
